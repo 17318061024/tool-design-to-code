@@ -1,0 +1,426 @@
+{
+  "mappings": {
+    "button": {
+      "devComponent": "MyButton",
+      "import": "import { MyButton } from '@/components/MyButton'",
+      "variants": {
+        "type": ["primary", "secondary", "outline", "ghost", "danger", "link"],
+        "size": ["small", "medium", "large"]
+      },
+      "propsMap": {
+        "buttonType": "type",
+        "buttonSize": "size",
+        "isDisabled": "disabled",
+        "isLoading": "loading",
+        "block": "block",
+        "href": "href",
+        "target": "target"
+      },
+      "slots": {
+        "text": "default",
+        "icon": "icon",
+        "iconRight": "suffixIcon"
+      }
+    },
+    "input": {
+      "devComponent": "MyInput",
+      "import": "import { MyInput } from '@/components/MyInput'",
+      "variants": {
+        "size": ["small", "medium", "large"]
+      },
+      "propsMap": {
+        "placeholder": "placeholder",
+        "inputType": "type",
+        "isDisabled": "disabled",
+        "isReadOnly": "readonly",
+        "maxLength": "maxlength",
+        "isClearable": "clearable",
+        "prefix": "prefix",
+        "suffix": "suffix",
+        "isPassword": "password"
+      },
+      "slots": {
+        "prefix": "prefix",
+        "suffix": "suffix"
+      }
+    },
+    "textarea": {
+      "devComponent": "MyTextarea",
+      "import": "import { MyTextarea } from '@/components/Input'",
+      "propsMap": {
+        "placeholder": "placeholder",
+        "rows": "rows",
+        "autoSize": "autosize",
+        "maxLength": "maxlength",
+        "showCount": "showCount",
+        "isDisabled": "disabled"
+      }
+    },
+    "card": {
+      "devComponent": "MyCard",
+      "import": "import { MyCard } from '@/components/MyCard'",
+      "propsMap": {
+        "title": "title",
+        "bordered": "bordered",
+        "hoverable": "hoverable",
+        "shadow": "shadow",
+        "noPadding": "bodyStyle"
+      },
+      "slots": {
+        "default": "default",
+        "extra": "extra",
+        "cover": "cover"
+      }
+    },
+    "flex": {
+      "devComponent": "MyFlex",
+      "import": "import { MyFlex } from '@/components/MyFlex'",
+      "propsMap": {
+        "direction": "direction",
+        "justify": "justify",
+        "align": "align",
+        "gap": "gap",
+        "wrap": "wrap"
+      }
+    },
+    "grid": {
+      "devComponent": "MyRow",
+      "import": "import { MyRow, MyCol } from '@/components/Grid'",
+      "propsMap": {
+        "gutter": "gutter",
+        "justify": "justify",
+        "align": "align"
+      }
+    },
+    "gridCol": {
+      "devComponent": "MyCol",
+      "import": "import { MyCol } from '@/components/Grid'",
+      "propsMap": {
+        "span": "span",
+        "offset": "offset",
+        "push": "push",
+        "pull": "pull"
+      }
+    },
+    "form": {
+      "devComponent": "MyForm",
+      "import": "import { MyForm } from '@/components/MyForm'",
+      "propsMap": {
+        "layout": "layout",
+        "labelWidth": "labelWidth",
+        "labelAlign": "labelAlign",
+        "labelCol": "labelCol",
+        "wrapperCol": "wrapperCol"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "formItem": {
+      "devComponent": "MyFormItem",
+      "import": "import { MyFormItem } from '@/components/MyFormItem'",
+      "propsMap": {
+        "fieldLabel": "label",
+        "fieldName": "name",
+        "required": "required",
+        "rules": "rules",
+        "help": "help",
+        "extra": "extra"
+      }
+    },
+    "table": {
+      "devComponent": "MyTable",
+      "import": "import { MyTable } from '@/components/MyTable'",
+      "propsMap": {
+        "columns": "columns",
+        "dataSource": "data",
+        "pagination": "pagination",
+        "rowKey": "rowKey",
+        "loading": "loading",
+        "size": "size",
+        "bordered": "bordered",
+        "scroll": "scroll"
+      },
+      "slots": {
+        "emptyText": "emptyText",
+        "expandIcon": "expandIcon"
+      }
+    },
+    "modal": {
+      "devComponent": "MyModal",
+      "import": "import { MyModal } from '@/components/Modal'",
+      "propsMap": {
+        "title": "title",
+        "width": "width",
+        "maskClosable": "maskClosable",
+        "closable": "closable",
+        "footer": "footer",
+        "centered": "centered",
+        "destroyOnClose": "destroyOnClose"
+      },
+      "slots": {
+        "default": "default",
+        "footer": "footer",
+        "title": "title",
+        "closeIcon": "closeIcon"
+      }
+    },
+    "drawer": {
+      "devComponent": "MyDrawer",
+      "import": "import { MyDrawer } from '@/components/Drawer'",
+      "propsMap": {
+        "title": "title",
+        "width": "width",
+        "placement": "placement",
+        "closable": "closable",
+        "maskClosable": "maskClosable",
+        "footer": "footer"
+      }
+    },
+    "select": {
+      "devComponent": "MySelect",
+      "import": "import { MySelect } from '@/components/MySelect'",
+      "propsMap": {
+        "placeholder": "placeholder",
+        "mode": "mode",
+        "options": "options",
+        "isDisabled": "disabled",
+        "allowClear": "allowClear",
+        "filterOption": "filterOption",
+        "labelInValue": "labelInValue"
+      },
+      "slots": {
+        "option": "option",
+        "suffixIcon": "suffixIcon"
+      }
+    },
+    "checkbox": {
+      "devComponent": "MyCheckbox",
+      "import": "import { MyCheckbox } from '@/components/MyCheckbox'",
+      "propsMap": {
+        "label": "label",
+        "isChecked": "checked",
+        "isDisabled": "disabled",
+        "indeterminate": "indeterminate"
+      }
+    },
+    "radio": {
+      "devComponent": "MyRadio",
+      "import": "import { MyRadio } from '@/components/Radio'",
+      "propsMap": {
+        "label": "label",
+        "isChecked": "checked",
+        "isDisabled": "disabled",
+        "value": "value"
+      }
+    },
+    "switch": {
+      "devComponent": "MySwitch",
+      "import": "import { MySwitch } from '@/components/Switch'",
+      "propsMap": {
+        "isChecked": "checked",
+        "isDisabled": "disabled",
+        "checkedChildren": "checkedChildren",
+        "unCheckedChildren": "unCheckedChildren"
+      }
+    },
+    "datePicker": {
+      "devComponent": "MyDatePicker",
+      "import": "import { MyDatePicker } from '@/components/DatePicker'",
+      "propsMap": {
+        "placeholder": "placeholder",
+        "format": "format",
+        "showTime": "showTime",
+        "isDisabled": "disabled",
+        "allowClear": "allowClear"
+      }
+    },
+    "upload": {
+      "devComponent": "MyUpload",
+      "import": "import { MyUpload } from '@/components/Upload'",
+      "propsMap": {
+        "action": "action",
+        "accept": "accept",
+        "multiple": "multiple",
+        "maxCount": "maxCount",
+        "listType": "listType",
+        "isDisabled": "disabled"
+      }
+    },
+    "tag": {
+      "devComponent": "MyTag",
+      "import": "import { MyTag } from '@/components/MyTag'",
+      "propsMap": {
+        "color": "color",
+        "closable": "closable",
+        "checked": "checked"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "badge": {
+      "devComponent": "MyBadge",
+      "import": "import { MyBadge } from '@/components/Badge'",
+      "propsMap": {
+        "count": "count",
+        "overflowCount": "overflowCount",
+        "showZero": "showZero",
+        "dot": "dot",
+        "color": "color"
+      }
+    },
+    "avatar": {
+      "devComponent": "MyAvatar",
+      "import": "import { MyAvatar } from '@/components/Avatar'",
+      "propsMap": {
+        "src": "src",
+        "icon": "icon",
+        "size": "size",
+        "shape": "shape"
+      }
+    },
+    "tabs": {
+      "devComponent": "MyTabs",
+      "import": "import { MyTabs } from '@/components/Tabs'",
+      "propsMap": {
+        "type": "type",
+        "tabPosition": "tabPosition",
+        "size": "size",
+        "animated": "animated"
+      },
+      "slots": {
+        "default": "default",
+        "extra": "extra"
+      }
+    },
+    "menu": {
+      "devComponent": "MyMenu",
+      "import": "import { MyMenu } from '@/components/Menu'",
+      "propsMap": {
+        "mode": "mode",
+        "theme": "theme",
+        "inlineCollapsed": "inlineCollapsed",
+        "selectable": "selectable"
+      }
+    },
+    "pagination": {
+      "devComponent": "MyPagination",
+      "import": "import { MyPagination } from '@/components/MyPagination'",
+      "propsMap": {
+        "current": "current",
+        "pageSize": "pageSize",
+        "total": "total",
+        "showSizeChanger": "showSizeChanger",
+        "showQuickJumper": "showQuickJumper",
+        "showTotal": "showTotal"
+      }
+    },
+    "alert": {
+      "devComponent": "MyAlert",
+      "import": "import { MyAlert } from '@/components/Alert'",
+      "propsMap": {
+        "type": "type",
+        "message": "message",
+        "description": "description",
+        "closable": "closable",
+        "showIcon": "showIcon"
+      }
+    },
+    "message": {
+      "devComponent": "MyMessage",
+      "import": "import { MyMessage } from '@/components/Message'",
+      "propsMap": {
+        "content": "content",
+        "type": "type",
+        "duration": "duration"
+      }
+    },
+    "title": {
+      "devComponent": "MyTitle",
+      "import": "import { MyTitle } from '@/components/MyTitle'",
+      "propsMap": {
+        "level": "level",
+        "copyable": "copyable",
+        "delete": "delete",
+        "disabled": "disabled",
+        "mark": "mark",
+        "underline": "underline"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "text": {
+      "devComponent": "MyText",
+      "import": "import { MyText } from '@/components/MyText'",
+      "propsMap": {
+        "copyable": "copyable",
+        "delete": "delete",
+        "disabled": "disabled",
+        "mark": "mark",
+        "underline": "underline",
+        "keyboard": "keyboard",
+        "italic": "italic"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "paragraph": {
+      "devComponent": "MyParagraph",
+      "import": "import { MyParagraph } from '@/components/Typography'",
+      "propsMap": {
+        "copyable": "copyable",
+        "delete": "delete",
+        "disabled": "disabled",
+        "mark": "mark",
+        "underline": "underline",
+        "ellipsis": "ellipsis"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "divider": {
+      "devComponent": "MyDivider",
+      "import": "import { MyDivider } from '@/components/MyDivider'",
+      "propsMap": {
+        "type": "type",
+        "orientation": "orientation",
+        "dashed": "dashed"
+      }
+    },
+    "space": {
+      "devComponent": "MySpace",
+      "import": "import { MySpace } from '@/components/Space'",
+      "propsMap": {
+        "size": "size",
+        "direction": "direction",
+        "align": "align"
+      },
+      "slots": {
+        "default": "default"
+      }
+    },
+    "spin": {
+      "devComponent": "MySpin",
+      "import": "import { MySpin } from '@/components/Spin'",
+      "propsMap": {
+        "tip": "tip",
+        "size": "size",
+        "spinning": "spinning"
+      }
+    },
+    "skeleton": {
+      "devComponent": "MySkeleton",
+      "import": "import { MySkeleton } from '@/components/Skeleton'",
+      "propsMap": {
+        "active": "active",
+        "avatar": "avatar",
+        "paragraph": "paragraph",
+        "title": "title"
+      }
+    }
+  }
+}

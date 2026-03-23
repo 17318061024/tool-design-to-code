@@ -1,0 +1,59 @@
+{
+  "grid": {
+    "columns": 24,
+    "breakpoints": {
+      "xs": 480,
+      "sm": 576,
+      "md": 768,
+      "lg": 992,
+      "xl": 1200,
+      "xxl": 1600
+    },
+    "gutter": {
+      "xs": 8,
+      "sm": 16,
+      "md": 24
+    }
+  },
+  "container": {
+    "maxWidth": 1200,
+    "padding": "0 16px",
+    "centered": true
+  },
+  "spacing": {
+    "pageGap": 24,
+    "sectionGap": 16,
+    "componentGap": 12,
+    "inlineGap": 8
+  },
+  "responsive": {
+    "hidden": {
+      "xs": ["d-none"],
+      "sm": ["d-sm-none"],
+      "md": ["d-md-none"],
+      "lg": ["d-lg-none"],
+      "xl": ["d-xl-none"]
+    },
+    "visible": {
+      "xs": ["d-xs-only"],
+      "sm": ["d-sm-only"],
+      "md": ["d-md-only"],
+      "lg": ["d-lg-only"],
+      "xl": ["d-xl-only"]
+    }
+  },
+  "alignment": {
+    "horizontal": {
+      "start": "start",
+      "end": "end",
+      "center": "center",
+      "space-between": "space-between",
+      "space-around": "space-around"
+    },
+    "vertical": {
+      "top": "top",
+      "middle": "middle",
+      "bottom": "bottom"
+    }
+  }
+}

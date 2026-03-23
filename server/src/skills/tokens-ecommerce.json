@@ -1,0 +1,109 @@
+{
+  "colors": {
+    "primary": {
+      "value": "#FF6B35",
+      "description": "主色调 - 活力橙，电商促销感"
+    },
+    "secondary": {
+      "value": "#FFF5F0",
+      "description": "次要背景色"
+    },
+    "text": {
+      "primary": {
+        "value": "#1A1A2E",
+        "description": "主要文字颜色"
+      },
+      "secondary": {
+        "value": "#6B7280",
+        "description": "次要文字颜色"
+      },
+      "placeholder": {
+        "value": "#9CA3AF",
+        "description": "占位符文字颜色"
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#E5E7EB",
+        "description": "默认边框颜色"
+      },
+      "focus": {
+        "value": "#FF6B35",
+        "description": "聚焦时边框颜色"
+      }
+    },
+    "background": {
+      "page": {
+        "value": "#FAFAFA",
+        "description": "页面背景色"
+      },
+      "card": {
+        "value": "#FFFFFF",
+        "description": "卡片背景色"
+      }
+    },
+    "status": {
+      "success": {
+        "value": "#10B981",
+        "description": "成功状态"
+      },
+      "warning": {
+        "value": "#F59E0B",
+        "description": "警告状态"
+      },
+      "error": {
+        "value": "#EF4444",
+        "description": "错误状态"
+      },
+      "info": {
+        "value": "#3B82F6",
+        "description": "信息状态"
+      }
+    },
+    "discount": {
+      "value": "#FF4757",
+      "description": "折扣标签色"
+    }
+  },
+  "font": {
+    "family": "'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif",
+    "size": {
+      "h1": "32px",
+      "h2": "24px",
+      "h3": "18px",
+      "body": "14px",
+      "small": "12px"
+    },
+    "weight": {
+      "bold": 700,
+      "regular": 400
+    },
+    "lineHeight": {
+      "tight": 1.2,
+      "normal": 1.5,
+      "relaxed": 1.8
+    }
+  },
+  "spacing": {
+    "unit": 4,
+    "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+  },
+  "borderRadius": {
+    "none": "0",
+    "small": "4px",
+    "medium": "8px",
+    "large": "12px",
+    "full": "9999px"
+  },
+  "shadow": {
+    "none": "none",
+    "small": "0 1px 3px rgba(0, 0, 0, 0.08)",
+    "medium": "0 4px 12px rgba(0, 0, 0, 0.1)",
+    "large": "0 8px 24px rgba(0, 0, 0, 0.12)"
+  },
+  "transition": {
+    "fast": "0.1s ease",
+    "normal": "0.2s ease",
+    "slow": "0.3s ease"
+  }
+}

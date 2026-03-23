@@ -1,0 +1,98 @@
+{
+  "mappings": {
+    "productCard": {
+      "devComponent": "MyProductCard",
+      "import": "import { MyProductCard } from '@/components/ProductCard'",
+      "propsMap": {
+        "image": "image",
+        "title": "title",
+        "price": "price",
+        "originalPrice": "originalPrice",
+        "discount": "discount",
+        "sales": "sales",
+        "rating": "rating",
+        "isFavorite": "favorited"
+      },
+      "slots": {
+        "default": "default",
+        "image": "image",
+        "footer": "footer"
+      }
+    },
+    "cartItem": {
+      "devComponent": "MyCartItem",
+      "import": "import { MyCartItem } from '@/components/Cart'",
+      "propsMap": {
+        "image": "image",
+        "title": "title",
+        "price": "price",
+        "quantity": "quantity",
+        "selected": "checked",
+        "stock": "stock"
+      }
+    },
+    "addressCard": {
+      "devComponent": "MyAddressCard",
+      "import": "import { MyAddressCard } from '@/components/Address'",
+      "propsMap": {
+        "name": "name",
+        "phone": "phone",
+        "province": "province",
+        "city": "city",
+        "district": "district",
+        "detail": "detail",
+        "isDefault": "isDefault"
+      }
+    },
+    "coupon": {
+      "devComponent": "MyCoupon",
+      "import": "import { MyCoupon } from '@/components/Coupon'",
+      "propsMap": {
+        "value": "value",
+        "condition": "condition",
+        "type": "type",
+        "validFrom": "startTime",
+        "validTo": "endTime",
+        "isUsed": "used"
+      }
+    },
+    "orderItem": {
+      "devComponent": "MyOrderItem",
+      "import": "import { MyOrderItem } from '@/components/Order'",
+      "propsMap": {
+        "orderNo": "orderId",
+        "status": "status",
+        "totalAmount": "totalPrice",
+        "itemCount": "itemCount",
+        "createTime": "createTime"
+      }
+    },
+    "searchBar": {
+      "devComponent": "MySearchBar",
+      "import": "import { MySearchBar } from '@/components/SearchBar'",
+      "propsMap": {
+        "placeholder": "placeholder",
+        "hotSearch": "hotSearch",
+        "isHistory": "showHistory",
+        "voiceInput": "voiceInput"
+      }
+    },
+    "filterPanel": {
+      "devComponent": "MyFilterPanel",
+      "import": "import { MyFilterPanel } from '@/components/Filter'",
+      "propsMap": {
+        "filters": "filters",
+        "multiple": "multiple",
+        "collapsible": "collapsible"
+      }
+    },
+    "categoryGrid": {
+      "devComponent": "MyCategoryGrid",
+      "import": "import { MyCategoryGrid } from '@/components/Category'",
+      "propsMap": {
+        "columns": "columnNum",
+        "categories": "list"
+      }
+    }
+  }
+}

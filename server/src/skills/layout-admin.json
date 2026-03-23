@@ -1,0 +1,97 @@
+{
+  "grid": {
+    "columns": 24,
+    "breakpoints": {
+      "xs": 480,
+      "sm": 576,
+      "md": 768,
+      "lg": 992,
+      "xl": 1200,
+      "xxl": 1600
+    },
+    "gutter": {
+      "xs": 8,
+      "sm": 16,
+      "md": 24
+    }
+  },
+  "container": {
+    "maxWidth": "100%",
+    "padding": "0 24px",
+    "centered": false
+  },
+  "sidebar": {
+    "width": 200,
+    "collapsedWidth": 80,
+    "theme": "dark",
+    "logo": {
+      "height": 64,
+      "collapsedHeight": 64
+    },
+    "menu": {
+      "collapsed": false,
+      "accordion": true,
+      "inlineIndent": 24
+    }
+  },
+  "header": {
+    "height": 64,
+    "fixed": true,
+    "theme": "light",
+    "search": true,
+    "fullscreen": true,
+    "notifications": true,
+    "userMenu": true
+  },
+  "content": {
+    "padding": 24,
+    "background": "#f0f2f5"
+  },
+  "footer": {
+    "height": 48,
+    "fixed": false,
+    "links": true,
+    "copyright": true
+  },
+  "spacing": {
+    "pageGap": 24,
+    "sectionGap": 16,
+    "componentGap": 16,
+    "inlineGap": 8
+  },
+  "responsive": {
+    "hidden": {
+      "xs": ["d-none"],
+      "sm": ["d-sm-none"],
+      "md": ["d-md-none"],
+      "lg": ["d-lg-none"],
+      "xl": ["d-xl-none"]
+    },
+    "visible": {
+      "xs": ["d-xs-only"],
+      "sm": ["d-sm-only"],
+      "md": ["d-md-only"],
+      "lg": ["d-lg-only"],
+      "xl": ["d-xl-only"]
+    }
+  },
+  "alignment": {
+    "horizontal": {
+      "start": "flex-start",
+      "end": "flex-end",
+      "center": "center",
+      "space-between": "space-between",
+      "space-around": "space-around"
+    },
+    "vertical": {
+      "top": "flex-start",
+      "middle": "center",
+      "bottom": "flex-end"
+    }
+  },
+  "breadcrumb": {
+    "show": true,
+    "separator": "/",
+    "icon": false
+  }
+}

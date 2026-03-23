@@ -1,0 +1,63 @@
+{
+  "grid": {
+    "columns": 12,
+    "breakpoints": {
+      "xs": 320,
+      "sm": 375,
+      "md": 414,
+      "lg": 480,
+      "xl": 540
+    },
+    "gutter": {
+      "xs": 12,
+      "sm": 16,
+      "md": 20
+    }
+  },
+  "container": {
+    "maxWidth": "100%",
+    "padding": "0 16px",
+    "centered": false
+  },
+  "spacing": {
+    "pageGap": 16,
+    "sectionGap": 12,
+    "componentGap": 8,
+    "inlineGap": 6
+  },
+  "responsive": {
+    "hidden": {
+      "xs": ["d-none"],
+      "sm": ["d-sm-none"],
+      "md": ["d-md-none"],
+      "lg": ["d-lg-none"]
+    },
+    "visible": {
+      "xs": ["d-xs-only"],
+      "sm": ["d-sm-only"],
+      "md": ["d-md-only"],
+      "lg": ["d-lg-only"]
+    }
+  },
+  "alignment": {
+    "horizontal": {
+      "start": "start",
+      "end": "end",
+      "center": "center",
+      "space-between": "space-between",
+      "space-around": "space-around"
+    },
+    "vertical": {
+      "top": "flex-start",
+      "middle": "center",
+      "bottom": "flex-end"
+    }
+  },
+  "mobile": {
+    "safeArea": true,
+    "notch": true,
+    "bottomNav": true,
+    "pullRefresh": true,
+    "infiniteScroll": true
+  }
+}

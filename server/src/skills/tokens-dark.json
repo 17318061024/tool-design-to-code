@@ -1,0 +1,105 @@
+{
+  "colors": {
+    "primary": {
+      "value": "#6366F1",
+      "description": "主色调 - Indigo 紫色系"
+    },
+    "secondary": {
+      "value": "#1F2937",
+      "description": "次要背景色"
+    },
+    "text": {
+      "primary": {
+        "value": "#F9FAFB",
+        "description": "主要文字颜色"
+      },
+      "secondary": {
+        "value": "#9CA3AF",
+        "description": "次要文字颜色"
+      },
+      "placeholder": {
+        "value": "#6B7280",
+        "description": "占位符文字颜色"
+      }
+    },
+    "border": {
+      "default": {
+        "value": "#374151",
+        "description": "默认边框颜色"
+      },
+      "focus": {
+        "value": "#6366F1",
+        "description": "聚焦时边框颜色"
+      }
+    },
+    "background": {
+      "page": {
+        "value": "#111827",
+        "description": "页面背景色"
+      },
+      "card": {
+        "value": "#1F2937",
+        "description": "卡片背景色"
+      }
+    },
+    "status": {
+      "success": {
+        "value": "#10B981",
+        "description": "成功状态"
+      },
+      "warning": {
+        "value": "#F59E0B",
+        "description": "警告状态"
+      },
+      "error": {
+        "value": "#EF4444",
+        "description": "错误状态"
+      },
+      "info": {
+        "value": "#3B82F6",
+        "description": "信息状态"
+      }
+    }
+  },
+  "font": {
+    "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "size": {
+      "h1": "28px",
+      "h2": "24px",
+      "h3": "20px",
+      "body": "16px",
+      "small": "14px"
+    },
+    "weight": {
+      "bold": 700,
+      "regular": 400
+    },
+    "lineHeight": {
+      "tight": 1.2,
+      "normal": 1.6,
+      "relaxed": 1.8
+    }
+  },
+  "spacing": {
+    "unit": 4,
+    "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+  },
+  "borderRadius": {
+    "none": "0",
+    "small": "6px",
+    "medium": "10px",
+    "large": "16px",
+    "full": "9999px"
+  },
+  "shadow": {
+    "none": "none",
+    "small": "0 1px 2px rgba(0, 0, 0, 0.3)",
+    "medium": "0 4px 6px rgba(0, 0, 0, 0.4)",
+    "large": "0 10px 15px rgba(0, 0, 0, 0.5)"
+  },
+  "transition": {
+    "fast": "0.15s ease",
+    "normal": "0.3s ease",
+    "slow": "0.5s ease"
+  }
+}
