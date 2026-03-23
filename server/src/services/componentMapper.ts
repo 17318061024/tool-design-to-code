@@ -19,12 +19,15 @@ export class ComponentMapper {
     // 转换 props
     const props = this.mapProps(designElement.props, mapping.propsMap);
 
+    // 智能推断缺失的 props
+    const inferredProps = this.inferProps(designElement, props);
+
     // 处理子元素
     const slots = this.mapSlots(designElement, mapping);
 
     return {
       component: mapping.devComponent,
-      props,
+      props: inferredProps,
       slots,
       imports: [mapping.import]
     };
@@ -33,6 +36,176 @@ export class ComponentMapper {
   // 映射多个设计元素
   mapAll(elements: DesignElement[]): MappingResult[] {
     return elements.map(el => this.map(el));
+  }
+
+  // 智能推断 props
+  private inferProps(element: DesignElement, currentProps: Record<string, any>): Record<string, any> {
+    const props = { ...currentProps };
+    const type = element.type;
+
+    // 根据组件类型推断 props
+    switch (type) {
+      case 'button':
+        // 推断按钮类型
+        if (!props.type) {
+          const text = this.getElementText(element);
+          if (text?.includes('登录') || text?.includes('提交') || text?.includes('确定')) {
+            props.type = 'primary';
+          } else if (text?.includes('取消') || text?.includes('返回')) {
+            props.type = 'default';
+          } else if (text?.includes('删除') || text?.includes('移除')) {
+            props.type = 'danger';
+          }
+        }
+        // 推断按钮文字
+        if (!props.defaultText) {
+          const text = this.getElementText(element);
+          if (text) props.defaultText = text;
+        }
+        break;
+
+      case 'title':
+        // 推断标题级别
+        if (!props.level) {
+          const text = this.getElementText(element);
+          if (text && text.length > 20) {
+            props.level = 1;
+          } else if (text && text.length > 10) {
+            props.level = 2;
+          } else {
+            props.level = 3;
+          }
+        }
+        // 推断标题文字
+        if (!props.defaultText) {
+          const text = this.getElementText(element);
+          if (text) props.defaultText = text;
+        }
+        break;
+
+      case 'text':
+        // 推断文本类型
+        if (!props.type) {
+          const text = this.getElementText(element);
+          if (text?.includes('成功')) {
+            props.type = 'success';
+          } else if (text?.includes('警告') || text?.includes('注意')) {
+            props.type = 'warning';
+          } else if (text?.includes('错误') || text?.includes('失败')) {
+            props.type = 'danger';
+          }
+        }
+        break;
+
+      case 'input':
+        // 推断输入框类型
+        if (!props.placeholder) {
+          const label = this.getParentLabel(element);
+          if (label) {
+            if (label.includes('密码')) {
+              props.type = 'password';
+            } else if (label.includes('邮箱')) {
+              props.placeholder = `请输入${label}`;
+            } else if (label.includes('手机')) {
+              props.placeholder = `请输入${label}`;
+              props.type = 'tel';
+            } else {
+              props.placeholder = `请输入${label}`;
+            }
+          } else {
+            props.placeholder = '请输入内容';
+          }
+        }
+        break;
+
+      case 'table':
+        // 推断表格数据
+        if (!props.data || props.data.length === 0) {
+          // 生成示例数据
+          const columns = props.columns || [];
+          if (columns.length > 0) {
+            props.data = this.generateSampleData(columns);
+          }
+        }
+        break;
+
+      case 'pagination':
+        // 推断分页参数
+        if (!props.total) {
+          props.total = 50;
+        }
+        if (!props.pageSize) {
+          props.pageSize = 10;
+        }
+        if (!props.current) {
+          props.current = 1;
+        }
+        break;
+
+      case 'card':
+        // 推断卡片标题
+        const cardTitle = element.children?.find(c => c.type === 'title');
+        if (cardTitle && !props.title) {
+          props.title = this.getElementText(cardTitle);
+        }
+        break;
+    }
+
+    return props;
+  }
+
+  // 获取元素的文本内容
+  private getElementText(element: DesignElement): string | null {
+    // 从 props 中获取 text 或 defaultText
+    if (element.props?.text) return element.props.text;
+    if (element.props?.defaultText) return element.props.defaultText;
+
+    // 从 children 中获取
+    if (element.children) {
+      for (const child of element.children) {
+        if (child.text) return child.text;
+        if (child.type === 'text' && child.props?.defaultText) {
+          return child.props.defaultText;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  // 获取父元素的 label
+  private getParentLabel(element: DesignElement): string | null {
+    // 尝试从相邻元素获取 label
+    if (element.props?.label) return element.props.label;
+    return null;
+  }
+
+  // 生成示例数据
+  private generateSampleData(columns: any[]): Record<string, any>[] {
+    const data: Record<string, any>[] = [];
+    for (let i = 1; i <= 5; i++) {
+      const row: Record<string, any> = { id: i };
+      for (const col of columns) {
+        const key = col.dataIndex || col.key || '';
+        if (key.includes('name') || key.includes('姓名')) {
+          row[key] = `用户${i}`;
+        } else if (key.includes('email') || key.includes('邮箱')) {
+          row[key] = `user${i}@example.com`;
+        } else if (key.includes('phone') || key.includes('手机')) {
+          row[key] = `138****${String(i).padStart(4, '0')}`;
+        } else if (key.includes('age') || key.includes('年龄')) {
+          row[key] = 20 + i;
+        } else if (key.includes('status') || key.includes('状态')) {
+          row[key] = i % 2 === 0 ? '启用' : '禁用';
+        } else if (key.includes('date') || key.includes('日期')) {
+          row[key] = `2024-01-${String(i).padStart(2, '0')}`;
+        } else {
+          row[key] = `数据${i}`;
+        }
+      }
+      data.push(row);
+    }
+    return data;
   }
 
   // 将 props 按照映射规则转换

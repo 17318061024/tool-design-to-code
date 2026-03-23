@@ -24,7 +24,8 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Lock files (optional - keep if you want to track exact versions)
-# package-lock.json
-# yarn.lock
-# pnpm-lock.yaml
+# Uploads
+uploads/
+
+# Lock files
+package-lock.json

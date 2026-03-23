@@ -6,10 +6,19 @@ import type { DesignTokens, ComponentMappings, LayoutRules, DesignSkill } from '
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILLS_DIR = path.join(__dirname, '../skills');
 
+// tokens 文件映射
+const TOKENS_MAP: Record<string, string> = {
+  default: 'tokens.json',
+  dark: 'tokens-dark.json',
+  ecommerce: 'tokens-ecommerce.json',
+  admin: 'tokens-admin.json'
+};
+
 class SkillLoader {
   private tokens: DesignTokens | null = null;
   private components: ComponentMappings | null = null;
   private layout: LayoutRules | null = null;
+  private styleTokens: Map<string, DesignTokens> = new Map();
 
   async loadTokens(): Promise<DesignTokens> {
     if (this.tokens) return this.tokens;
@@ -18,6 +27,28 @@ class SkillLoader {
     const content = await fs.readFile(tokensPath, 'utf-8');
     this.tokens = JSON.parse(content);
     return this.tokens;
+  }
+
+  // 根据风格加载 tokens
+  async loadTokensByStyle(style: string = 'default'): Promise<DesignTokens> {
+    // 检查缓存
+    if (this.styleTokens.has(style)) {
+      return this.styleTokens.get(style)!;
+    }
+
+    const tokensFile = TOKENS_MAP[style] || 'tokens.json';
+    const tokensPath = path.join(SKILLS_DIR, tokensFile);
+
+    try {
+      const content = await fs.readFile(tokensPath, 'utf-8');
+      const tokens = JSON.parse(content);
+      this.styleTokens.set(style, tokens);
+      return tokens;
+    } catch (error) {
+      // 如果文件不存在，返回默认 tokens
+      console.warn(`Tokens 文件 ${tokensFile} 不存在，使用默认`);
+      return this.loadTokens();
+    }
   }
 
   async loadComponents(): Promise<ComponentMappings> {

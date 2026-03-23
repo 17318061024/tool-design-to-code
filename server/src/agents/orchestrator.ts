@@ -32,6 +32,16 @@ export class Orchestrator {
     const analyzer = new DesignAnalyzer(this.tokens);
     const elements = await analyzer.analyze(userRequest);
 
+    return this.generateFromElements(userRequest, elements);
+  }
+
+  // 从已有元素生成代码（用于图片分析后）
+  async runFromElements(userRequest: string, elements: DesignElement[]): Promise<GenerateResponse> {
+    return this.generateFromElements(userRequest, elements);
+  }
+
+  // 内部方法：生成代码
+  private async generateFromElements(userRequest: string, elements: DesignElement[]): Promise<GenerateResponse> {
     // 2. 组件映射 - 将设计元素映射为开发组件
     const mappedElements = this.mapper.mapAll(elements);
 

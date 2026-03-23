@@ -1,4 +1,5 @@
 import { callAI, parseJSONResponse } from '../services/claudeClient.js';
+import { analyzeDesignImage } from '../services/imageAnalyzer.js';
 import type { DesignElement, DesignTokens } from '../types/index.js';
 import skillLoader from '../services/skillLoader.js';
 
@@ -23,6 +24,12 @@ export class DesignAnalyzer {
     }
 
     return elements;
+  }
+
+  // 从图片分析设计结构
+  async analyzeFromImage(imageUrl: string): Promise<DesignElement[]> {
+    const result = await analyzeDesignImage(imageUrl, this.tokens);
+    return result.elements;
   }
 
   // 构建系统提示词
